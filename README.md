@@ -6,7 +6,7 @@ Los dos scripts contienen la estructura, la carga de las 75 filas, los objetos p
 
 Abra [SQLServer.sql](SQLServer.sql) en SSMS y ejecute el archivo completo con permiso para crear bases. También puede usar `sqlcmd -S SERVIDOR -E -I -b -f 65001 -i SQLServer.sql`. En nuevas conexiones de sqlcmd use -I para activar QUOTED_IDENTIFIER. Si ya existe inventario_legacy, use una instancia limpia.
 
-[Diagrama obtenido de sys.tables, sys.columns, sys.indexes y sys.foreign_key_columns](ERD_SQLServer.png)
+[Diagrama exportado desde SQL Server Management Studio 22](ERD_SQLServer.png)
 
 ## Oracle Database
 
@@ -22,4 +22,5 @@ Ejecute [Oracle.sql](Oracle.sql) en un esquema vacío con cuota y permisos para 
 | Suma de ventas | 6737.00 | 6737.00 | 6737.00 |
 | Valor del inventario | 63458.00 | 63458.00 | 63458.00 |
 
-La prueba al final de cada script elimina dos detalles y traslada otro entre ventas. Los importes de las ventas 1 y 2 deben pasar por (10, 510), (0, 530) y (10, 510). El ROLLBACK recupera los importes originales (2610, 510). Los diagramas se generaron automáticamente con Graphviz a partir de los metadatos de cada implementación.
+La prueba al final de cada script elimina dos detalles y traslada otro entre ventas. Los importes de las ventas 1 y 2 deben pasar por (10, 510), (0, 530) y (10, 510). El ROLLBACK recupera los importes originales (2610, 510). El diagrama de SQL Server se exportó desde la opción Diagramas de base de datos de SSMS. El diagrama de Oracle se generó con Graphviz a partir de los metadatos del esquema INV.
+
